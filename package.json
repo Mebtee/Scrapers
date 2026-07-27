@@ -1,0 +1,31 @@
+{
+  "name": "ethiobanks-scraper",
+  "version": "1.0.0",
+  "description": "Daily cash & transactional exchange rate scraper for 5 Ethiopian banks (Dashen, Awash, Bank of Abyssinia, Cooperative Bank of Oromia, CBE) with an Express API and a daily scheduler.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "scrape": "node src/scrapers/index.js",
+    "scrape:dashen": "node src/scrapers/dashen_scrappe.js",
+    "scrape:awash": "node src/scrapers/awash_scrappe.js",
+    "scrape:boa": "node src/scrapers/boa_scrappe.js",
+    "scrape:coop": "node src/scrapers/coop_scrappe.js",
+    "scrape:cbe": "node src/scrapers/cbe_scrappe.js",
+    "scrape:zemen": "node src/scrapers/zemen_scrappe.js",
+    "scrape:amhara": "node src/scrapers/amhara_scrappe.js",
+    "scrape:ahadu": "node src/scrapers/ahadu_scrappe.js",
+    "scrape:anbesa": "node src/scrapers/anbesa_scrappe.js",
+    "scrape:addis": "node src/scrapers/addis_scrappe.js",
+    "postinstall": "playwright install chromium"
+  },
+  "dependencies": {
+    "axios": "^1.18.1",
+    "cheerio": "^1.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^9.0.3",
+    "playwright": "^1.48.0"
+  }
+}
