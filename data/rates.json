@@ -154,7 +154,7 @@
     "bankCode": "COOP",
     "bankName": "Cooperative Bank of Oromia",
     "sourceUrl": "https://coopbankoromia.com.et/daily-exchange-rates/",
-    "scrapedAt": "2026-07-29T11:05:41.795Z",
+    "scrapedAt": "2026-07-29T12:00:09.891Z",
     "date": "29 Jul 2026",
     "cash": [
       {
@@ -225,7 +225,7 @@
     "bankCode": "ZMN",
     "bankName": "Zemen Bank",
     "sourceUrl": "https://zemenbank.com/exchange-rates/",
-    "scrapedAt": "2026-07-29T11:06:17.137Z",
+    "scrapedAt": "2026-07-29T12:00:09.474Z",
     "date": "29 Jul 2026",
     "cash": [
       {
@@ -316,7 +316,7 @@
     "bankCode": "AHD",
     "bankName": "Ahadu Bank",
     "sourceUrl": "https://ahadubank.com/",
-    "scrapedAt": "2026-07-29T11:05:34.828Z",
+    "scrapedAt": "2026-07-29T12:00:06.298Z",
     "date": "28 Jul 2026",
     "cash": [
       {
@@ -387,7 +387,7 @@
     "bankCode": "AMH",
     "bankName": "Amhara Bank",
     "sourceUrl": "https://www.amharabank.com/daily-exchange-rate/",
-    "scrapedAt": "2026-07-29T11:05:30.880Z",
+    "scrapedAt": "2026-07-29T12:00:06.667Z",
     "date": "29 Jul 2026",
     "cash": [
       {
@@ -453,7 +453,7 @@
     "bankCode": "CBE",
     "bankName": "Commercial Bank of Ethiopia",
     "sourceUrl": "https://combanketh.et/cbeapi/daily-exchange-rates?_limit=1&_sort=Date:DESC",
-    "scrapedAt": "2026-07-29T11:05:34.992Z",
+    "scrapedAt": "2026-07-29T12:00:13.261Z",
     "date": "29 Jul 2026",
     "cash": [
       {
@@ -624,7 +624,7 @@
     "bankCode": "ADB",
     "bankName": "Addis International Bank",
     "sourceUrl": "https://www.addisbanksc.com/",
-    "scrapedAt": "2026-07-29T11:08:32.373Z",
+    "scrapedAt": "2026-07-29T11:34:41.023Z",
     "date": "29 Jul 2026",
     "cash": [
       {
@@ -742,7 +742,7 @@
     "bankCode": "BRH",
     "bankName": "Berhan Bank",
     "sourceUrl": "https://berhanbanksc.com/exchange-rates/",
-    "scrapedAt": "2026-07-29T11:08:53.851Z",
+    "scrapedAt": "2026-07-29T12:01:52.289Z",
     "date": "29 Jul 2026",
     "cash": [
       {
@@ -943,7 +943,7 @@
     "bankCode": "DBE",
     "bankName": "Development Bank of Ethiopia",
     "sourceUrl": "https://dbe.com.et/",
-    "scrapedAt": "2026-07-29T11:05:34.613Z",
+    "scrapedAt": "2026-07-29T12:00:07.346Z",
     "date": "29 Jul 2026",
     "cash": [
       {
@@ -1144,7 +1144,7 @@
     "bankCode": "ENT",
     "bankName": "Enat Bank",
     "sourceUrl": "https://www.enatbanksc.com/",
-    "scrapedAt": "2026-07-29T10:32:52.102Z",
+    "scrapedAt": "2026-07-29T12:01:55.361Z",
     "date": "29 Jul 2026",
     "cash": [
       {
@@ -1215,7 +1215,7 @@
     "bankCode": "GOH",
     "bankName": "Goh Betoch Bank",
     "sourceUrl": "https://www.gohbetbank.com/todays-exchange-rate/",
-    "scrapedAt": "2026-07-29T11:05:34.794Z",
+    "scrapedAt": "2026-07-29T12:00:05.869Z",
     "date": "29 Jul 2026",
     "cash": [
       {
@@ -1266,7 +1266,7 @@
     "bankCode": "RMS",
     "bankName": "Rammis Bank",
     "sourceUrl": "https://rammisbank.et/currency-exchange",
-    "scrapedAt": "2026-07-29T11:08:15.803Z",
+    "scrapedAt": "2026-07-29T12:01:31.048Z",
     "date": "29 Jul 2026",
     "cash": [
       {
@@ -1447,7 +1447,7 @@
     "bankCode": "WBE",
     "bankName": "Wegagen Bank",
     "sourceUrl": "https://www.wegagen.com/exchange-rate-cash-notes/",
-    "scrapedAt": "2026-07-29T11:08:46.594Z",
+    "scrapedAt": "2026-07-29T12:01:31.838Z",
     "date": "29 Jul 2026",
     "cash": [
       {
@@ -1538,7 +1538,7 @@
     "bankCode": "DSH",
     "bankName": "Dashen Bank",
     "sourceUrl": "https://dashenbanksc.com/daily-exchange-rates/",
-    "scrapedAt": "2026-07-29T11:05:34.871Z",
+    "scrapedAt": "2026-07-29T12:00:07.389Z",
     "date": "29 Jul 2026",
     "cash": [
       {
