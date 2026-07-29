@@ -5,8 +5,8 @@ const path = require('path');
 module.exports = {
   PORT: process.env.PORT || 4000,
 
-  // Cron syntax, UTC. Default: 05:30 UTC == 08:30 EAT.
-  SCRAPE_CRON: process.env.SCRAPE_CRON || '30 5 * * *',
+  // Cron syntax, UTC. Default: every 30 minutes.
+  SCRAPE_CRON: process.env.SCRAPE_CRON || '*/30 * * * *',
 
   USER_AGENT:
     process.env.SCRAPER_USER_AGENT ||

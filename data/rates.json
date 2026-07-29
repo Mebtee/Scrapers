@@ -1,95 +1,4 @@
 {
-  "DSH": {
-    "bankCode": "DSH",
-    "bankName": "Dashen Bank",
-    "sourceUrl": "https://dashenbanksc.com/daily-exchange-rates/",
-    "scrapedAt": "2026-07-24T10:58:50.884Z",
-    "date": "24 Jul 2026",
-    "cash": [
-      {
-        "currency": "USD",
-        "buying": 159.5227,
-        "selling": 162.7132
-      },
-      {
-        "currency": "EUR",
-        "buying": 187.2415,
-        "selling": 190.9863
-      },
-      {
-        "currency": "GBP",
-        "buying": 212.846,
-        "selling": 217.1029
-      },
-      {
-        "currency": "CAD",
-        "buying": 115.4443,
-        "selling": 117.7532
-      },
-      {
-        "currency": "AED",
-        "buying": 46.1934,
-        "selling": 47.1173
-      },
-      {
-        "currency": "SAR",
-        "buying": 45.2519,
-        "selling": 46.1569
-      },
-      {
-        "currency": "CNY",
-        "buying": 22.1319,
-        "selling": 22.5746
-      }
-    ],
-    "transaction": [
-      {
-        "currency": "USD",
-        "buying": 159.5227,
-        "selling": 162.7132
-      },
-      {
-        "currency": "GBP",
-        "buying": 212.846,
-        "selling": 217.1029
-      },
-      {
-        "currency": "AED",
-        "buying": 46.1934,
-        "selling": 47.1173
-      },
-      {
-        "currency": "EUR",
-        "buying": 187.2415,
-        "selling": 190.9863
-      },
-      {
-        "currency": "CHF",
-        "buying": 204.4831,
-        "selling": 208.5728
-      },
-      {
-        "currency": "KES",
-        "buying": 1.2016,
-        "selling": 1.2257
-      },
-      {
-        "currency": "ZAR",
-        "buying": 8.6446,
-        "selling": 8.8175
-      },
-      {
-        "currency": "SEK",
-        "buying": 14.7252,
-        "selling": 15.0197
-      },
-      {
-        "currency": "JPY",
-        "buying": 1.0516,
-        "selling": 1.0726
-      }
-    ]
-  },
   "BOA": {
     "bankCode": "BOA",
     "bankName": "Bank of Abyssinia",
@@ -245,70 +154,70 @@
     "bankCode": "COOP",
     "bankName": "Cooperative Bank of Oromia",
     "sourceUrl": "https://coopbankoromia.com.et/daily-exchange-rates/",
-    "scrapedAt": "2026-07-24T10:58:53.481Z",
-    "date": "24 Jul 2026",
+    "scrapedAt": "2026-07-29T11:05:41.795Z",
+    "date": "29 Jul 2026",
     "cash": [
       {
         "currency": "USD",
-        "buying": 159.5028,
-        "selling": 162.6929
+        "buying": 159.7358,
+        "selling": 162.9305
       },
       {
         "currency": "GBP",
-        "buying": 211.0022,
-        "selling": 215.2222
+        "buying": 211.1172,
+        "selling": 215.3395
       },
       {
         "currency": "EUR",
-        "buying": 186.0121,
-        "selling": 189.7323
+        "buying": 186.1771,
+        "selling": 189.9006
       },
       {
         "currency": "AED",
-        "buying": 46.194,
-        "selling": 47.1179
+        "buying": 46.199,
+        "selling": 47.123
       },
       {
         "currency": "SAR",
-        "buying": 44.4178,
-        "selling": 45.3062
+        "buying": 44.5378,
+        "selling": 45.4286
       },
       {
         "currency": "CNY",
-        "buying": 20.5172,
-        "selling": 20.9275
+        "buying": 20.6172,
+        "selling": 21.0295
       }
     ],
     "transaction": [
       {
         "currency": "USD",
-        "buying": 159.5028,
-        "selling": 162.6929
+        "buying": 159.7358,
+        "selling": 162.9305
       },
       {
         "currency": "GBP",
-        "buying": 211.0022,
-        "selling": 215.2222
+        "buying": 211.1172,
+        "selling": 215.3395
       },
       {
         "currency": "EUR",
-        "buying": 186.0121,
-        "selling": 189.7323
+        "buying": 186.1771,
+        "selling": 189.9006
       },
       {
         "currency": "AED",
-        "buying": 46.194,
-        "selling": 47.1179
+        "buying": 46.199,
+        "selling": 47.123
       },
       {
         "currency": "SAR",
-        "buying": 44.4178,
-        "selling": 45.3062
+        "buying": 44.5378,
+        "selling": 45.4286
       },
       {
         "currency": "CNY",
-        "buying": 20.5172,
-        "selling": 20.9275
+        "buying": 20.6172,
+        "selling": 21.0295
       }
     ]
   },
@@ -316,90 +225,90 @@
     "bankCode": "ZMN",
     "bankName": "Zemen Bank",
     "sourceUrl": "https://zemenbank.com/exchange-rates/",
-    "scrapedAt": "2026-07-24T10:58:51.407Z",
-    "date": "24 Jul 2026",
+    "scrapedAt": "2026-07-29T11:06:17.137Z",
+    "date": "29 Jul 2026",
     "cash": [
       {
         "currency": "USD",
-        "buying": 161.1379,
-        "selling": 164.3607
+        "buying": 161.3452,
+        "selling": 164.5721
       },
       {
         "currency": "EUR",
-        "buying": 188.7338,
-        "selling": 192.5136
+        "buying": 188.759,
+        "selling": 192.5342
       },
       {
         "currency": "GBP",
-        "buying": 211.5166,
-        "selling": 215.7469
+        "buying": 212.1087,
+        "selling": 216.3509
       },
       {
         "currency": "SEK",
-        "buying": 14.8181,
-        "selling": 15.1145
+        "buying": 14.9343,
+        "selling": 15.233
       },
       {
         "currency": "AED",
-        "buying": 39.309,
-        "selling": 40.0952
+        "buying": 39.3638,
+        "selling": 40.1511
       },
       {
         "currency": "CAD",
-        "buying": 102.3424,
-        "selling": 104.3892
+        "buying": 102.5881,
+        "selling": 104.6399
       },
       {
         "currency": "CHF",
-        "buying": 187.4228,
-        "selling": 191.1713
+        "buying": 186.6102,
+        "selling": 190.3424
       },
       {
         "currency": "NOK",
-        "buying": 15.0245,
-        "selling": 15.325
+        "buying": 14.9545,
+        "selling": 15.2536
       }
     ],
     "transaction": [
       {
         "currency": "USD",
-        "buying": 159.5425,
-        "selling": 162.7333
+        "buying": 159.7477,
+        "selling": 162.9427
       },
       {
         "currency": "EUR",
-        "buying": 186.8701,
-        "selling": 190.6075
+        "buying": 186.8901,
+        "selling": 190.6279
       },
       {
         "currency": "GBP",
-        "buying": 211.5166,
-        "selling": 215.7469
+        "buying": 212.1087,
+        "selling": 216.3509
       },
       {
         "currency": "SEK",
-        "buying": 16.3736,
-        "selling": 16.7011
+        "buying": 16.5019,
+        "selling": 16.8319
       },
       {
         "currency": "AED",
-        "buying": 43.4354,
-        "selling": 44.3041
+        "buying": 43.4959,
+        "selling": 44.3658
       },
       {
         "currency": "CAD",
-        "buying": 113.0855,
-        "selling": 115.3472
+        "buying": 113.357,
+        "selling": 115.6241
       },
       {
         "currency": "CHF",
-        "buying": 196.2542,
-        "selling": 200.1793
+        "buying": 195.4034,
+        "selling": 199.3115
       },
       {
         "currency": "NOK",
-        "buying": 16.6017,
-        "selling": 16.9337
+        "buying": 16.5243,
+        "selling": 16.8548
       }
     ]
   },
@@ -407,8 +316,8 @@
     "bankCode": "AHD",
     "bankName": "Ahadu Bank",
     "sourceUrl": "https://ahadubank.com/",
-    "scrapedAt": "2026-07-24T10:58:51.543Z",
-    "date": "24 Jul 2026",
+    "scrapedAt": "2026-07-29T11:05:34.828Z",
+    "date": "28 Jul 2026",
     "cash": [
       {
         "currency": "USD",
@@ -478,8 +387,8 @@
     "bankCode": "AMH",
     "bankName": "Amhara Bank",
     "sourceUrl": "https://www.amharabank.com/daily-exchange-rate/",
-    "scrapedAt": "2026-07-24T10:58:50.589Z",
-    "date": "23 Jul 2026",
+    "scrapedAt": "2026-07-29T11:05:30.880Z",
+    "date": "29 Jul 2026",
     "cash": [
       {
         "currency": "USD",
@@ -488,23 +397,23 @@
       },
       {
         "currency": "GBP",
-        "buying": 213.6593,
-        "selling": 217.9325
+        "buying": 212.4448,
+        "selling": 216.6937
       },
       {
         "currency": "CAD",
-        "buying": 113.3128,
-        "selling": 115.579
+        "buying": 113.2164,
+        "selling": 115.4808
       },
       {
         "currency": "UAE",
-        "buying": 43.5092,
-        "selling": 44.3794
+        "buying": 43.5151,
+        "selling": 44.3854
       },
       {
         "currency": "SAR",
-        "buying": 42.5806,
-        "selling": 43.4322
+        "buying": 42.567,
+        "selling": 43.4183
       }
     ],
     "transaction": [
@@ -515,23 +424,23 @@
       },
       {
         "currency": "GBP",
-        "buying": 213.6593,
-        "selling": 217.9325
+        "buying": 212.4448,
+        "selling": 216.6937
       },
       {
         "currency": "CAD",
-        "buying": 113.3128,
-        "selling": 115.579
+        "buying": 113.2164,
+        "selling": 115.4808
       },
       {
         "currency": "UAE",
-        "buying": 43.5092,
-        "selling": 44.3794
+        "buying": 43.5151,
+        "selling": 44.3854
       },
       {
         "currency": "SAR",
-        "buying": 42.5806,
-        "selling": 43.4322
+        "buying": 42.567,
+        "selling": 43.4183
       },
       {
         "currency": "JPY",
@@ -544,8 +453,8 @@
     "bankCode": "CBE",
     "bankName": "Commercial Bank of Ethiopia",
     "sourceUrl": "https://combanketh.et/cbeapi/daily-exchange-rates?_limit=1&_sort=Date:DESC",
-    "scrapedAt": "2026-07-24T10:58:49.721Z",
-    "date": "24 Jul 2026",
+    "scrapedAt": "2026-07-29T11:05:34.992Z",
+    "date": "29 Jul 2026",
     "cash": [
       {
         "currency": "USD",
@@ -715,8 +624,8 @@
     "bankCode": "ADB",
     "bankName": "Addis International Bank",
     "sourceUrl": "https://www.addisbanksc.com/",
-    "scrapedAt": "2026-07-24T10:59:58.754Z",
-    "date": "24 Jul 2026",
+    "scrapedAt": "2026-07-29T11:08:32.373Z",
+    "date": "29 Jul 2026",
     "cash": [
       {
         "currency": "USD",
@@ -794,13 +703,13 @@
     "weighted": [
       {
         "currency": "USD",
-        "buying": 162.8679,
-        "selling": 164.1271
+        "buying": 161.4825,
+        "selling": 167.8416
       },
       {
         "currency": "EUR",
-        "buying": 183.6192,
-        "selling": 186.6299
+        "buying": null,
+        "selling": null
       },
       {
         "currency": "GBP",
@@ -826,6 +735,893 @@
         "currency": "KWD",
         "buying": null,
         "selling": null
+      }
+    ]
+  },
+  "BRH": {
+    "bankCode": "BRH",
+    "bankName": "Berhan Bank",
+    "sourceUrl": "https://berhanbanksc.com/exchange-rates/",
+    "scrapedAt": "2026-07-29T11:08:53.851Z",
+    "date": "29 Jul 2026",
+    "cash": [
+      {
+        "currency": "USD",
+        "buying": 159.9102,
+        "selling": 163.1084
+      },
+      {
+        "currency": "EUR",
+        "buying": 185.5738,
+        "selling": 189.2852
+      },
+      {
+        "currency": "GBP",
+        "buying": 212.8725,
+        "selling": 217.1299
+      },
+      {
+        "currency": "CAD",
+        "buying": 113.3391,
+        "selling": 115.6059
+      },
+      {
+        "currency": "AED",
+        "buying": 43.539,
+        "selling": 44.4098
+      },
+      {
+        "currency": "SAR",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "CHF",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "DKK",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "NOK",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "SEK",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "JPY",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "INR",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "CNY",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "AUD",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "KWD",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "ZAR",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "DJF",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "SDR",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "YUA",
+        "buying": 23.6326,
+        "selling": 24.1053
+      }
+    ],
+    "transaction": [
+      {
+        "currency": "USD",
+        "buying": 159.9102,
+        "selling": 163.1084
+      },
+      {
+        "currency": "EUR",
+        "buying": 185.5738,
+        "selling": 189.2852
+      },
+      {
+        "currency": "GBP",
+        "buying": 212.8725,
+        "selling": 217.1299
+      },
+      {
+        "currency": "CAD",
+        "buying": 113.3391,
+        "selling": 115.6059
+      },
+      {
+        "currency": "AED",
+        "buying": 43.539,
+        "selling": 44.4098
+      },
+      {
+        "currency": "SAR",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "CHF",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "DKK",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "NOK",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "SEK",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "JPY",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "INR",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "CNY",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "AUD",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "KWD",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "ZAR",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "DJF",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "SDR",
+        "buying": null,
+        "selling": null
+      },
+      {
+        "currency": "YUA",
+        "buying": 23.6326,
+        "selling": 24.1053
+      }
+    ]
+  },
+  "DBE": {
+    "bankCode": "DBE",
+    "bankName": "Development Bank of Ethiopia",
+    "sourceUrl": "https://dbe.com.et/",
+    "scrapedAt": "2026-07-29T11:05:34.613Z",
+    "date": "29 Jul 2026",
+    "cash": [
+      {
+        "currency": "USD",
+        "buying": 160.1367,
+        "selling": 163.3395
+      },
+      {
+        "currency": "GBP",
+        "buying": 213.174,
+        "selling": 217.4375
+      },
+      {
+        "currency": "EUR",
+        "buying": 182.3316,
+        "selling": 185.9783
+      },
+      {
+        "currency": "CHF",
+        "buying": 196.3904,
+        "selling": 200.3182
+      },
+      {
+        "currency": "SEK",
+        "buying": 16.5112,
+        "selling": 16.8414
+      },
+      {
+        "currency": "NOK",
+        "buying": 16.6031,
+        "selling": 16.9351
+      },
+      {
+        "currency": "DKK",
+        "buying": 24.3891,
+        "selling": 24.8769
+      },
+      {
+        "currency": "DJF",
+        "buying": 0.8969,
+        "selling": 0.9148
+      },
+      {
+        "currency": "JPY",
+        "buying": 0.9785,
+        "selling": 0.998
+      },
+      {
+        "currency": "CAD",
+        "buying": 113.4997,
+        "selling": 115.7697
+      },
+      {
+        "currency": "SAR",
+        "buying": 42.6588,
+        "selling": 43.5119
+      },
+      {
+        "currency": "AED",
+        "buying": 43.6007,
+        "selling": 44.4727
+      },
+      {
+        "currency": "INR",
+        "buying": 1.6695,
+        "selling": 1.7029
+      },
+      {
+        "currency": "KSH",
+        "buying": 1.2356,
+        "selling": 1.2603
+      },
+      {
+        "currency": "AUD",
+        "buying": 112.0476,
+        "selling": 114.2886
+      },
+      {
+        "currency": "SDR",
+        "buying": 217.1133,
+        "selling": 221.4556
+      },
+      {
+        "currency": "ZAR",
+        "buying": 9.567,
+        "selling": 9.7583
+      },
+      {
+        "currency": "CNY",
+        "buying": 23.6661,
+        "selling": 24.1394
+      },
+      {
+        "currency": "KWD",
+        "buying": 520.172,
+        "selling": 530.5755
+      }
+    ],
+    "transaction": [
+      {
+        "currency": "USD",
+        "buying": 160.1367,
+        "selling": 163.3395
+      },
+      {
+        "currency": "GBP",
+        "buying": 213.174,
+        "selling": 217.4375
+      },
+      {
+        "currency": "EUR",
+        "buying": 182.3316,
+        "selling": 185.9783
+      },
+      {
+        "currency": "CHF",
+        "buying": 196.3904,
+        "selling": 200.3182
+      },
+      {
+        "currency": "SEK",
+        "buying": 16.5112,
+        "selling": 16.8414
+      },
+      {
+        "currency": "NOK",
+        "buying": 16.6031,
+        "selling": 16.9351
+      },
+      {
+        "currency": "DKK",
+        "buying": 24.3891,
+        "selling": 24.8769
+      },
+      {
+        "currency": "DJF",
+        "buying": 0.8969,
+        "selling": 0.9148
+      },
+      {
+        "currency": "JPY",
+        "buying": 0.9785,
+        "selling": 0.998
+      },
+      {
+        "currency": "CAD",
+        "buying": 113.4997,
+        "selling": 115.7697
+      },
+      {
+        "currency": "SAR",
+        "buying": 42.6588,
+        "selling": 43.5119
+      },
+      {
+        "currency": "AED",
+        "buying": 43.6007,
+        "selling": 44.4727
+      },
+      {
+        "currency": "INR",
+        "buying": 1.6695,
+        "selling": 1.7029
+      },
+      {
+        "currency": "KSH",
+        "buying": 1.2356,
+        "selling": 1.2603
+      },
+      {
+        "currency": "AUD",
+        "buying": 112.0476,
+        "selling": 114.2886
+      },
+      {
+        "currency": "SDR",
+        "buying": 217.1133,
+        "selling": 221.4556
+      },
+      {
+        "currency": "ZAR",
+        "buying": 9.567,
+        "selling": 9.7583
+      },
+      {
+        "currency": "CNY",
+        "buying": 23.6661,
+        "selling": 24.1394
+      },
+      {
+        "currency": "KWD",
+        "buying": 520.172,
+        "selling": 530.5755
+      }
+    ]
+  },
+  "ENT": {
+    "bankCode": "ENT",
+    "bankName": "Enat Bank",
+    "sourceUrl": "https://www.enatbanksc.com/",
+    "scrapedAt": "2026-07-29T10:32:52.102Z",
+    "date": "29 Jul 2026",
+    "cash": [
+      {
+        "currency": "USD",
+        "buying": 159.7965,
+        "selling": 162.9924
+      },
+      {
+        "currency": "EUR",
+        "buying": 159.7965,
+        "selling": 162.9924
+      },
+      {
+        "currency": "GBP",
+        "buying": 159.7965,
+        "selling": 162.9924
+      },
+      {
+        "currency": "CAD",
+        "buying": 159.7965,
+        "selling": 162.9924
+      },
+      {
+        "currency": "AED",
+        "buying": 159.7965,
+        "selling": 162.9924
+      },
+      {
+        "currency": "CNY",
+        "buying": 159.7965,
+        "selling": 162.9924
+      }
+    ],
+    "transaction": [
+      {
+        "currency": "USD",
+        "buying": 159.7965,
+        "selling": 162.9924
+      },
+      {
+        "currency": "EUR",
+        "buying": 159.7965,
+        "selling": 162.9924
+      },
+      {
+        "currency": "GBP",
+        "buying": 159.7965,
+        "selling": 162.9924
+      },
+      {
+        "currency": "CAD",
+        "buying": 159.7965,
+        "selling": 162.9924
+      },
+      {
+        "currency": "AED",
+        "buying": 159.7965,
+        "selling": 162.9924
+      },
+      {
+        "currency": "CNY",
+        "buying": 159.7965,
+        "selling": 162.9924
+      }
+    ]
+  },
+  "GOH": {
+    "bankCode": "GOH",
+    "bankName": "Goh Betoch Bank",
+    "sourceUrl": "https://www.gohbetbank.com/todays-exchange-rate/",
+    "scrapedAt": "2026-07-29T11:05:34.794Z",
+    "date": "29 Jul 2026",
+    "cash": [
+      {
+        "currency": "USD",
+        "buying": 159.9928,
+        "selling": 163.1927
+      },
+      {
+        "currency": "EUR",
+        "buying": 180.5107,
+        "selling": 184.1209
+      },
+      {
+        "currency": "GBP",
+        "buying": 205.7467,
+        "selling": 209.8616
+      },
+      {
+        "currency": "AED",
+        "buying": 42.4314,
+        "selling": 43.2801
+      }
+    ],
+    "transaction": [
+      {
+        "currency": "USD",
+        "buying": 159.9928,
+        "selling": 163.1927
+      },
+      {
+        "currency": "EUR",
+        "buying": 180.5107,
+        "selling": 184.1209
+      },
+      {
+        "currency": "GBP",
+        "buying": 205.7467,
+        "selling": 209.8616
+      },
+      {
+        "currency": "AED",
+        "buying": 42.4314,
+        "selling": 43.2801
+      }
+    ]
+  },
+  "RMS": {
+    "bankCode": "RMS",
+    "bankName": "Rammis Bank",
+    "sourceUrl": "https://rammisbank.et/currency-exchange",
+    "scrapedAt": "2026-07-29T11:08:15.803Z",
+    "date": "29 Jul 2026",
+    "cash": [
+      {
+        "currency": "USD",
+        "buying": 159.3659,
+        "selling": 162.5533
+      },
+      {
+        "currency": "EUR",
+        "buying": 186.0233,
+        "selling": 189.7437
+      },
+      {
+        "currency": "GBP",
+        "buying": 211.2199,
+        "selling": 215.4443
+      },
+      {
+        "currency": "AED",
+        "buying": 44.9435,
+        "selling": 45.8424
+      },
+      {
+        "currency": "SAR",
+        "buying": 43.6621,
+        "selling": 44.5353
+      },
+      {
+        "currency": "CNY",
+        "buying": 20.3176,
+        "selling": 20.7239
+      },
+      {
+        "currency": "CHF",
+        "buying": 194.9835,
+        "selling": 198.8832
+      },
+      {
+        "currency": "SEK",
+        "buying": 13.2744,
+        "selling": 13.5399
+      },
+      {
+        "currency": "NOK",
+        "buying": 12.9373,
+        "selling": 13.196
+      },
+      {
+        "currency": "DKK",
+        "buying": 20.935,
+        "selling": 21.3537
+      },
+      {
+        "currency": "DJF",
+        "buying": 0.814,
+        "selling": 0.8303
+      },
+      {
+        "currency": "INR",
+        "buying": 1.7281,
+        "selling": 1.7627
+      },
+      {
+        "currency": "KES",
+        "buying": 1.1223,
+        "selling": 1.1448
+      },
+      {
+        "currency": "JPY",
+        "buying": 1.0263,
+        "selling": 1.0468
+      },
+      {
+        "currency": "CAD",
+        "buying": 112.2061,
+        "selling": 114.4502
+      },
+      {
+        "currency": "AUD",
+        "buying": 102.1756,
+        "selling": 104.2192
+      },
+      {
+        "currency": "KWD",
+        "buying": 520.7731,
+        "selling": 531.1886
+      }
+    ],
+    "transaction": [
+      {
+        "currency": "USD",
+        "buying": 159.3659,
+        "selling": 162.5533
+      },
+      {
+        "currency": "EUR",
+        "buying": 186.0233,
+        "selling": 189.7437
+      },
+      {
+        "currency": "GBP",
+        "buying": 211.2199,
+        "selling": 215.4443
+      },
+      {
+        "currency": "AED",
+        "buying": 44.9435,
+        "selling": 45.8424
+      },
+      {
+        "currency": "SAR",
+        "buying": 43.6621,
+        "selling": 44.5353
+      },
+      {
+        "currency": "CNY",
+        "buying": 20.3176,
+        "selling": 20.7239
+      },
+      {
+        "currency": "CHF",
+        "buying": 194.9835,
+        "selling": 198.8832
+      },
+      {
+        "currency": "SEK",
+        "buying": 13.2744,
+        "selling": 13.5399
+      },
+      {
+        "currency": "NOK",
+        "buying": 12.9373,
+        "selling": 13.196
+      },
+      {
+        "currency": "DKK",
+        "buying": 20.935,
+        "selling": 21.3537
+      },
+      {
+        "currency": "DJF",
+        "buying": 0.814,
+        "selling": 0.8303
+      },
+      {
+        "currency": "INR",
+        "buying": 1.7281,
+        "selling": 1.7627
+      },
+      {
+        "currency": "KES",
+        "buying": 1.1223,
+        "selling": 1.1448
+      },
+      {
+        "currency": "JPY",
+        "buying": 1.0263,
+        "selling": 1.0468
+      },
+      {
+        "currency": "CAD",
+        "buying": 112.2061,
+        "selling": 114.4502
+      },
+      {
+        "currency": "AUD",
+        "buying": 102.1756,
+        "selling": 104.2192
+      },
+      {
+        "currency": "KWD",
+        "buying": 520.7731,
+        "selling": 531.1886
+      }
+    ]
+  },
+  "WBE": {
+    "bankCode": "WBE",
+    "bankName": "Wegagen Bank",
+    "sourceUrl": "https://www.wegagen.com/exchange-rate-cash-notes/",
+    "scrapedAt": "2026-07-29T11:08:46.594Z",
+    "date": "29 Jul 2026",
+    "cash": [
+      {
+        "currency": "USD",
+        "buying": 159.8072,
+        "selling": 163.0033
+      },
+      {
+        "currency": "GBP",
+        "buying": 212.3359,
+        "selling": 216.5826
+      },
+      {
+        "currency": "EURO",
+        "buying": 188.2421,
+        "selling": 192.0069
+      },
+      {
+        "currency": "CHF",
+        "buying": 195.5241,
+        "selling": 199.4346
+      },
+      {
+        "currency": "SEK",
+        "buying": 16.5082,
+        "selling": 16.8383
+      },
+      {
+        "currency": "CNY",
+        "buying": 23.6035,
+        "selling": 24.0756
+      },
+      {
+        "currency": "AED",
+        "buying": 43.5155,
+        "selling": 44.3858
+      },
+      {
+        "currency": "JPY",
+        "buying": 0.9748,
+        "selling": 0.9943
+      }
+    ],
+    "transaction": [
+      {
+        "currency": "USD",
+        "buying": 159.8072,
+        "selling": 163.0033
+      },
+      {
+        "currency": "GBP",
+        "buying": 212.3359,
+        "selling": 216.5826
+      },
+      {
+        "currency": "EURO",
+        "buying": 188.2421,
+        "selling": 192.0069
+      },
+      {
+        "currency": "CHF",
+        "buying": 195.5241,
+        "selling": 199.4346
+      },
+      {
+        "currency": "SEK",
+        "buying": 16.5082,
+        "selling": 16.8383
+      },
+      {
+        "currency": "CNY",
+        "buying": 23.6035,
+        "selling": 24.0756
+      },
+      {
+        "currency": "AED",
+        "buying": 43.5155,
+        "selling": 44.3858
+      },
+      {
+        "currency": "JPY",
+        "buying": 0.9748,
+        "selling": 0.9943
+      }
+    ]
+  },
+  "DSH": {
+    "bankCode": "DSH",
+    "bankName": "Dashen Bank",
+    "sourceUrl": "https://dashenbanksc.com/daily-exchange-rates/",
+    "scrapedAt": "2026-07-29T11:05:34.871Z",
+    "date": "29 Jul 2026",
+    "cash": [
+      {
+        "currency": "USD",
+        "buying": 159.7627,
+        "selling": 162.958
+      },
+      {
+        "currency": "EUR",
+        "buying": 187.2415,
+        "selling": 190.9863
+      },
+      {
+        "currency": "GBP",
+        "buying": 212.846,
+        "selling": 217.1029
+      },
+      {
+        "currency": "CAD",
+        "buying": 115.618,
+        "selling": 117.9304
+      },
+      {
+        "currency": "AED",
+        "buying": 46.1934,
+        "selling": 47.1173
+      },
+      {
+        "currency": "SAR",
+        "buying": 45.2519,
+        "selling": 46.1569
+      },
+      {
+        "currency": "CNY",
+        "buying": 22.1652,
+        "selling": 22.6085
+      }
+    ],
+    "transaction": [
+      {
+        "currency": "USD",
+        "buying": 159.7627,
+        "selling": 162.958
+      },
+      {
+        "currency": "GBP",
+        "buying": 212.846,
+        "selling": 217.1029
+      },
+      {
+        "currency": "AED",
+        "buying": 46.1934,
+        "selling": 47.1173
+      },
+      {
+        "currency": "EUR",
+        "buying": 187.2415,
+        "selling": 190.9863
+      },
+      {
+        "currency": "CHF",
+        "buying": 204.4831,
+        "selling": 208.5728
+      },
+      {
+        "currency": "KES",
+        "buying": 1.2035,
+        "selling": 1.2275
+      },
+      {
+        "currency": "ZAR",
+        "buying": 8.6576,
+        "selling": 8.8308
+      },
+      {
+        "currency": "SEK",
+        "buying": 14.7473,
+        "selling": 15.0423
+      },
+      {
+        "currency": "JPY",
+        "buying": 1.0532,
+        "selling": 1.0742
       }
     ]
   }
