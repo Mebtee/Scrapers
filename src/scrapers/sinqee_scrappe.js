@@ -3,11 +3,11 @@
 // Source: https://siinqeebank.com/
 //
 // Siinqee Bank embeds its exchange rate table directly in the homepage HTML,
-// inside an off-canvas panel that's triggered by clicking the "Exchange"
-// icon (id="exchange") — but the panel's markup, including the table, is
-// already present in the server-rendered page source (it's just hidden by
-// CSS until clicked), so a plain HTTP GET + cheerio parse is enough. No
-// headless browser needed.
+// inside an off-canvas panel triggered by clicking the "Exchange" icon
+// (id="exchange") — the panel's markup, including the table, is already
+// present in the server-rendered page source (just hidden by CSS until
+// clicked), so a plain HTTP GET + cheerio parse is enough. No headless
+// browser needed.
 //
 // The table has only three columns — Currency (flag icon + code combined
 // in one cell), Buying, Selling — with no separate "transaction" rate
@@ -44,10 +44,11 @@ async function scrapeSiinqee() {
   const $ = cheerio.load(html);
 
   // Find every table on the page whose header row has both a "buying" and a
-  // "selling" column — that's what identifies the rates table regardless of
-  // theme-specific classes/ids. Mark it so we can later locate its position
-  // in the serialized HTML (see findDateNear).
-  const rateTables = [];
+  // "selling" column, mark each so we can locate its position afterward, and
+  // parse each one — we don't assume the first match is the right one, in
+  // case a hidden/duplicate mobile variant of the same widget exists earlier
+  // in the DOM. Whichever candidate yields the most valid parsed rows wins.
+  const candidates = [];
   $('table').each((_, table) => {
     const headerCells = $(table)
       .find('tr')
@@ -57,25 +58,29 @@ async function scrapeSiinqee() {
       .get();
 
     if (headerCells.some(h => h.includes('buying')) && headerCells.some(h => h.includes('selling'))) {
-      $(table).attr('data-sib-marker', `m${rateTables.length}`);
-      rateTables.push(table);
+      const marker = `m${candidates.length}`;
+      $(table).attr('data-sib-marker', marker);
+      candidates.push({ table, marker, rates: parseRatesTable($, table) });
     }
   });
 
-  if (!rateTables.length) {
+  if (!candidates.length) {
     throw new Error(`[${BANK_CODE}] No exchange rate table found`);
   }
 
-  const rates = parseRatesTable($, rateTables[0]);
+  const best = candidates.reduce((a, b) => (b.rates.length > a.rates.length ? b : a));
 
-  if (!rates.length) {
+  if (!best.rates.length) {
+    // Help diagnose next time, without throwing away the run entirely.
+    const $sample = $(candidates[0].table).find('tr').eq(1);
+    logger.error(`[${BANK_CODE}] no rows parsed; sample data row HTML: ${$.html($sample)}`);
     throw new Error(`[${BANK_CODE}] Rate table had no parsable rows`);
   }
 
   const markedHtml = $.html();
-  const date = normalizeDateString(findDateNear(markedHtml, 0));
+  const date = normalizeDateString(findDateNear(markedHtml, best.marker));
 
-  const cash = rates.map(r => ({
+  const cash = best.rates.map(r => ({
     currency: r.code,
     buying:   r.buying,
     selling:  r.selling,
@@ -105,10 +110,23 @@ function parseVal(s) {
   return isNaN(n) ? null : n;
 }
 
+// Extracts a 3-letter currency code from a cell's text, tolerating stray
+// characters (e.g. non-empty img alt text, odd whitespace) rather than
+// requiring the entire trimmed cell to be exactly 3 letters.
+function extractCode(rawText) {
+  const match = rawText.toUpperCase().match(/\b[A-Z]{3}\b/);
+  return match ? match[0] : '';
+}
+
 // Parses the rates table into [{ code, buying, selling }]. Unlike DBE/Wegagen,
 // there's no dedicated "Code" column — the currency cell holds a flag <img>
-// plus the code as trailing text (e.g. "<img> USD"), so the code column is
-// identified by the "currency" header instead.
+// plus the code as trailing text (e.g. "<img> USD"), so:
+//   1. images/noscript/svg are stripped from a cloned cell before reading
+//      text, so an unexpectedly non-empty alt attribute can't pollute it;
+//   2. the code is pulled out with a regex match instead of requiring the
+//      whole cell to equal exactly 3 letters.
+// Row iteration falls back from "tbody tr" to "tr (skipping the header)" in
+// case the live markup ever omits an explicit <tbody> tag.
 function parseRatesTable($, table) {
   const $table = $(table);
 
@@ -123,15 +141,26 @@ function parseRatesTable($, table) {
   const buyingIdx  = headerCells.findIndex(h => h.includes('buying'));
   const sellingIdx = headerCells.findIndex(h => h.includes('selling'));
 
+  let $rows = $table.find('tbody tr');
+  if (!$rows.length) {
+    $rows = $table.find('tr').slice(1); // no <tbody>: skip the header row instead
+  }
+
   const rates = [];
-  $table.find('tbody tr').each((_, row) => {
-    const cells = $(row).find('td').map((__, c) => $(c).text().trim()).get();
-    if (!cells.length) return;
+  $rows.each((_, row) => {
+    const $cells = $(row).find('td');
+    if (!$cells.length) return;
+
+    const cells = $cells.map((__, c) => {
+      const $clean = $(c).clone();
+      $clean.find('img, noscript, svg, script, style').remove();
+      return $clean.text().trim();
+    }).get();
 
     const rawCode = codeIdx >= 0 ? cells[codeIdx] : cells[0];
-    const code    = rawCode.toUpperCase().trim();
+    const code    = extractCode(rawCode || '');
 
-    if (!/^[A-Z]{3}$/.test(code)) return; // skip blank/placeholder rows
+    if (!code) return; // skip blank/placeholder rows
 
     const buying  = parseVal(buyingIdx  >= 0 ? cells[buyingIdx]  : cells[1]);
     const selling = parseVal(sellingIdx >= 0 ? cells[sellingIdx] : cells[2]);
@@ -153,14 +182,14 @@ const DATE_PATTERN = new RegExp(
   'gi'
 );
 
-// Finds the date string closest before the rate table identified by
-// `markerIndex` (its data-sib-marker="mN" value). The date label isn't
-// necessarily an immediate DOM sibling of the <table> — it may sit inside a
-// wrapping div — so instead of walking DOM siblings we scan the raw HTML
-// preceding the marker, strip tags, and take the *last* date match in that
-// text (i.e. whichever date is textually closest to the table).
-function findDateNear(markedHtml, markerIndex) {
-  const idx = markedHtml.indexOf(`data-sib-marker="m${markerIndex}"`);
+// Finds the date string closest before the rate table identified by its
+// data-sib-marker="mN" value. The date label isn't necessarily an immediate
+// DOM sibling of the <table> — it may sit inside a wrapping div — so
+// instead of walking DOM siblings we scan the raw HTML preceding the
+// marker, strip tags, and take the *last* date match in that text (i.e.
+// whichever date is textually closest to the table).
+function findDateNear(markedHtml, marker) {
+  const idx = markedHtml.indexOf(`data-sib-marker="${marker}"`);
   if (idx === -1) return '';
 
   const before = markedHtml.slice(0, idx).replace(/<[^>]*>/g, ' ');

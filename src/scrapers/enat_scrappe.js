@@ -14,11 +14,25 @@
 // as Dashen skips its own Weighted Average block.
 //
 // NOTE: because Enat's markup is unhashed Tailwind/Next output that can change on every
-// deploy, extraction below avoids hardcoded class names. It instead looks for DOM leaf
-// nodes whose entire text is a bare 3-letter currency code (e.g. "USD") and reads the
-// two nearest numeric values as buying/selling. This is more resilient to CSS/class
-// churn, but isn't foolproof — if Enat's card layout changes shape, re-check the row
-// grouping (the `hops` walk in extractRatesFromPage) against the live DOM.
+// deploy, extraction below avoids hardcoded class names.
+//
+// FIX HISTORY:
+//  - v1 walked up ancestors looking for a container with 2+ numbers anywhere in its
+//    text. On the live layout the first qualifying ancestor was shared by ALL rows, so
+//    every currency read USD's numbers.
+//  - v2 tried constraining that walk to containers holding exactly one currency code.
+//    That failed differently: confirmed via a live fetch, each row is NOT wrapped in
+//    its own container at all — flag image, "#### CODE" heading, buying number, and
+//    selling number are flat siblings in one continuous sequence (flag, H4, num, num,
+//    flag, H4, num, num, ...). No ancestor is ever scoped to a single row, so the v2
+//    walk never found a qualifying container for real rows, and the only false-positive
+//    match was the footer's "FAQ" link sitting near phone numbers.
+//  - v3 (current): since the layout is flat and sequential, extraction now reads
+//      FORWARD through the document in order instead of climbing ancestors. It finds
+//      each currency code specifically as a heading element ("#### USD" renders as an
+//      <h4>, which also naturally excludes the footer's plain <a>FAQ</a> link — not a
+//      heading), then takes the next two elements in document order whose own text is
+//      a bare number as that row's buying/selling.
 
 const { chromium } = require('playwright');
 const { collapseWhitespace } = require('../utils/parseHelpers');
@@ -42,38 +56,50 @@ function normalizeDate(raw) {
   return `${day} ${month} ${year}`;
 }
 
-// Runs inside the page context (not Node, via page.evaluate). Finds every element whose
-// own text is a bare 3-letter currency code and reads the two numeric values near it.
+// Runs inside the page context (not Node, via page.evaluate). Reads the exchange-rate
+// widget as a flat sequence: each currency code appears as a heading element (e.g.
+// "#### USD" -> <h4>USD</h4>), immediately followed — later in document order, not
+// necessarily as a direct sibling — by two bare numbers (buying, then selling).
 /* istanbul ignore next -- browser context only */
 function extractRatesFromPage() {
   const CODE_RE = /^[A-Z]{3}$/;
+  const NUMBER_RE = /^-?\d[\d,]*\.?\d*$/;
+  const HEADING_RE = /^H[1-6]$/;
+
+  // Leaf elements only, in document order — querySelectorAll preserves document order.
+  const allEls = Array.from(document.querySelectorAll('body *')).filter(
+    (el) => el.children.length === 0
+  );
+
   const results = [];
+  for (let i = 0; i < allEls.length; i += 1) {
+    const el = allEls[i];
+    if (!HEADING_RE.test(el.tagName)) continue; // currency codes render as headings
 
-  const allEls = Array.from(document.querySelectorAll('body *'));
-  for (const el of allEls) {
-    if (el.children.length > 0) continue; // must be a leaf holding just the code
+    const codeText = (el.textContent || '').trim();
+    if (!CODE_RE.test(codeText)) continue;
 
-    const ownText = (el.textContent || '').trim();
-    if (!CODE_RE.test(ownText)) continue;
+    // Read forward for the next two bare numbers, bailing out if we hit the next
+    // currency-code heading first (which would mean this row has no numbers, e.g. a
+    // malformed/partial row — better to skip it than misattribute the next row's data).
+    const numbers = [];
+    for (let j = i + 1; j < allEls.length && numbers.length < 2; j += 1) {
+      const candidate = allEls[j];
+      const text = (candidate.textContent || '').trim();
 
-    // Walk up a few ancestors to a "row/card" container and read the numbers in it.
-    let card = el.parentElement;
-    let numbers = [];
-    let hops = 0;
-    while (card && hops < 4 && numbers.length < 2) {
-      const text = card.innerText || card.textContent || '';
-      numbers = (text.match(/-?\d[\d,]*\.?\d*/g) || [])
-        .map((s) => parseFloat(s.replace(/,/g, '')))
-        .filter((n) => !Number.isNaN(n));
-      card = card.parentElement;
-      hops += 1;
+      if (HEADING_RE.test(candidate.tagName) && CODE_RE.test(text)) break;
+
+      if (NUMBER_RE.test(text)) {
+        numbers.push(parseFloat(text.replace(/,/g, '')));
+      }
     }
-    if (numbers.length < 2) continue;
 
-    results.push({ currency: ownText, buying: numbers[0], selling: numbers[1] });
+    if (numbers.length === 2) {
+      results.push({ currency: codeText, buying: numbers[0], selling: numbers[1] });
+    }
   }
 
-  // De-dupe (walking ancestors can match the same card more than once).
+  // De-dupe defensively (shouldn't be needed with this approach, but cheap insurance).
   const seen = new Set();
   return results.filter((r) => {
     const key = `${r.currency}:${r.buying}:${r.selling}`;
@@ -122,7 +148,7 @@ async function scrapeEnat() {
       { timeout: 15000 }
     );
 
-    // The as-of date sits right after the "Exchange Rate" heading, e.g. "Jul 23, 2026".
+    // The as-of date sits right after the "Exchange Rate" heading, e.g. "Aug 6, 2026".
     const dateRaw = await page.evaluate(() => {
       const heading = Array.from(document.querySelectorAll('h1,h2,h3,h4')).find(
         (h) => h.textContent.trim().toLowerCase() === 'exchange rate'

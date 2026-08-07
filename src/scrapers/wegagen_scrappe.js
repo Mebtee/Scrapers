@@ -136,7 +136,7 @@ async function scrapeWegagen() {
       throw new Error(`[${BANK_CODE}] No rates found via API or DOM`);
     }
 
-    const rates = domResult.rates;
+    const rates = domResult.rates.map(r => ({ ...r, currency: normalizeCurrencyCode(r.currency) }));
     const date  = normalizeDateString(domResult.date);
     logger.info(`[${BANK_CODE}] scraped ${rates.length} currencies from DOM for ${date}`);
 
@@ -158,6 +158,22 @@ async function scrapeWegagen() {
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
+// The Strapi API (and possibly the DOM fallback) sometimes uses non-ISO currency
+// names instead of the standard 3-letter code — e.g. "EURO" instead of "EUR". Map
+// known variants here; anything not listed passes through unchanged (uppercased).
+const CURRENCY_CODE_FIXUPS = {
+  EURO: 'EUR',
+  POUND: 'GBP',
+  STERLING: 'GBP',
+  DOLLAR: 'USD',
+};
+
+function normalizeCurrencyCode(code) {
+  if (!code) return code;
+  const upper = code.toUpperCase().trim();
+  return CURRENCY_CODE_FIXUPS[upper] ?? upper;
+}
+
 // Formats a Date object as "23 Jul 2026" (day, short month, year).
 function formatDate(d) {
   if (!(d instanceof Date) || isNaN(d.getTime())) return '';
@@ -178,7 +194,7 @@ function parseApiJson(json) {
   let date = '';
   for (const item of json.data) {
     const attr     = item.attributes ?? item;
-    const currency = (attr.code ?? attr.currency ?? '').toUpperCase().trim();
+    const currency = normalizeCurrencyCode(attr.code ?? attr.currency ?? '');
     const buying   = parseFloat(attr.buying  ?? 0);
     const selling  = parseFloat(attr.selling ?? 0);
     const itemDate = attr.date ?? '';
