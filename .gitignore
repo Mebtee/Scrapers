@@ -1,0 +1,5 @@
+.env
+node_modules/
+debug/
+server.log
+data/rates.json
