@@ -1,117 +1,186 @@
-# EthioBanks Rate Scraper — Starter Backend
+# EthioBanks Rate Scraper
 
-A Node.js backend that scrapes cash and transactional exchange rates from five Ethiopian bank
-websites, stores the latest result per bank, exposes them over a small REST API, and re-scrapes
-daily on a schedule.
+A Node.js backend that scrapes cash, transactional, and (where published) weighted-average
+exchange rates from **29 Ethiopian bank** websites, stores the latest result per bank,
+syncs history to **Supabase**, emails a categorized run report, exposes the data over a small
+REST API, and re-scrapes on a schedule (every 30 minutes by default).
 
-Sources scraped (only these five — no other sites are ever requested by this code):
+## How it works
 
-| Bank | URL | Rendering |
+- `src/scrapers/registry.js` **auto-discovers** every `*_scrappe.js` file in `src/scrapers/`,
+  reading each file's `BANK_CODE` / `BANK_NAME` constants. To add a bank, drop a new scraper
+  file in that folder — no registration needed.
+- `src/scrapers/index.js` runs all of them concurrently (`Promise.allSettled`, so one bank
+  failing never blocks the others), with **3 retries per bank** (5 s apart), validates that
+  selling > buying on every row, then:
+  - saves the latest snapshot to memory + `data/rates.json`
+  - pushes to Supabase **only when the bank's published date is today AND the rates changed**
+  - writes a per-bank row into a `scrape_logs` table
+  - sends an HTML + text email report categorizing every bank as
+    ✅ updated today / ⚠️ stale / ❌ failed
+
+## Banks covered (29)
+
+| Code | Bank | Rendering |
 |---|---|---|
-| Dashen Bank | https://dashenbanksc.com/daily-exchange-rates/ | Server-rendered HTML |
-| Bank of Abyssinia | https://www.bankofabyssinia.com/exchange-rate-2/ | Server-rendered HTML |
-| Cooperative Bank of Oromia | https://coopbankoromia.com.et/daily-exchange-rates/ | Server-rendered HTML |
-| Awash Bank | https://awashbank.com/am-et/.../ (Amharic exchange-rate page) | **JavaScript-rendered** |
-| Commercial Bank of Ethiopia (CBE) | https://combanketh.et/exchange-rates?srcPage=home | **JavaScript-rendered** (React) |
+| ABY | Abay Bank | HTTP + Cheerio |
+| ADB | Addis International Bank | Playwright |
+| AHD | Ahadu Bank | HTTP + Cheerio |
+| AMH | Amhara Bank | HTTP + Cheerio |
+| AWB | Awash Bank | Playwright |
+| BOA | Bank of Abyssinia | HTTP + Cheerio |
+| BRH | Berhan Bank | Playwright |
+| BUN | Bunna Bank | HTTP + Cheerio |
+| CBE | Commercial Bank of Ethiopia | HTTP + Cheerio |
+| COOP | Cooperative Bank of Oromia | HTTP + Cheerio |
+| DBE | Development Bank of Ethiopia | HTTP + Cheerio |
+| DSH | Dashen Bank | HTTP + Cheerio |
+| ENT | Enat Bank | Playwright |
+| GAD | Gadaa Bank | HTTP + Cheerio |
+| GBE | Global Bank Ethiopia | HTTP + Cheerio |
+| GOH | Goh Betoch Bank | HTTP + Cheerio |
+| HIB | Hibret Bank | HTTP + Cheerio |
+| HJB | Hijra Bank | HTTP + Cheerio |
+| OMB | Omo Bank S.C. | HTTP + Cheerio |
+| ORB | Oromia Bank | HTTP + Cheerio |
+| RMS | Rammis Bank | Playwright |
+| SID | Sidama Bank | HTTP + Cheerio |
+| SIK | Siket Bank | HTTP + Cheerio |
+| SIB | Siinqee Bank | HTTP + Cheerio |
+| TSD | Tsedey Bank | HTTP + Cheerio |
+| TSH | Tsehay Bank | HTTP + Cheerio |
+| WBE | Wegagen Bank | Playwright |
+| ZMN | Zemen Bank | HTTP + Cheerio |
+| ZZB | ZamZam Bank | HTTP + Cheerio |
 
-## Why two different scraping methods
-
-Dashen, Bank of Abyssinia, and Coopbank serve the rate table directly in the page's HTML, so their
-scrapers (`dashen_scrappe.js`, `boa_scrappe.js`, `coop_scrappe.js`) just do a plain HTTP GET +
-Cheerio parse — no browser needed. I confirmed this by fetching all three URLs directly and the rate
-tables were present in the raw markup with no placeholder text.
-
-Awash and CBE build their rate tables with client-side JavaScript. Fetching their raw HTML returns a
-"Loading exchange rates…" / "No data available" placeholder with no numbers in it, so
-`awash_scrappe.js` and `cbe_scrappe.js` use Playwright to load the page in a real (headless) browser,
-wait for the placeholder to clear, and then parse the rendered HTML.
-
-**Important caveat on Awash and CBE specifically:** because their data only appears after JavaScript
-runs, I could not confirm the exact final table structure (column order, whether there's a Cash/
-Transaction toggle, etc.) without driving an actual browser session — which is exactly what these
-two files do at runtime, but I can't run that ahead of time to hand you guaranteed-correct selectors.
-I wrote them as best-effort generic scrapers (look for `<table>`/`<tr>`, detect a Cash/Transaction
-`<select>` if one exists) and made them **always** dump the rendered HTML + a screenshot to `./debug/`
-on every run. The first time you run them, open those files, confirm the table layout matches what the
-code assumes, and adjust the `SELECTORS` object at the top of the file if not. The other three banks
-were verified directly against their live pages and should work as-is.
+Each scraper file documents its source URL and page structure in comments at the top.
 
 ## Setup
 
 ```bash
-npm install
-npx playwright install chromium   # needed for Awash + CBE (also runs automatically via postinstall)
-cp .env.example .env               # then edit if you want different settings
+npm install                        # also installs Chromium for Playwright via postinstall
+cp .env.example .env               # then fill in email + Supabase credentials
+npm run test:db                    # verify Supabase connectivity
 ```
+
+Key `.env` variables:
+
+| Variable | Purpose |
+|---|---|
+| `PORT` | API port (default `4000`) |
+| `SCRAPE_CRON` | Cron expression, UTC (default `*/30 * * * *`) |
+| `SCRAPER_USER_AGENT` | Descriptive, non-spoofed User-Agent sent to banks |
+| `EMAIL_USER` / `EMAIL_PASS` | Gmail address + **App Password** for run reports |
+| `ALERT_EMAIL` | Recipient of the run report |
+| `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` | Supabase write access (recommended) |
+| `DATABASE_URL` | Alternative: direct Postgres connection string |
+| `SUPABASE_KEY` | Publishable key — read-only unless you run `supabase/scraper-write-access.sql` |
 
 ## Running
 
 ```bash
-# Run the API server (also starts the daily cron scheduler)
+# API server + cron scheduler together
 npm start
 
-# Or run scrapers individually, useful while debugging one bank at a time
+# Run all discovered scrapers once (also emails the report)
+npm run scrape
+
+# Individual banks with npm scripts
 npm run scrape:dashen
 npm run scrape:boa
 npm run scrape:coop
-npm run scrape:awash
 npm run scrape:cbe
+npm run scrape:awash
+npm run scrape:zemen
+npm run scrape:amhara
+npm run scrape:ahadu
+npm run scrape:addis
 
-# Or run all five at once, isolated, and save results
-npm run scrape
+# Any other bank directly, e.g.
+node src/scrapers/wegagen_scrappe.js
 ```
-
-Each scraper file can also be run directly: `node src/scrapers/dashen_scrappe.js`.
 
 ## API
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/health` | Liveness check |
-| GET | `/api/rates` | Latest result for every bank scraped so far |
-| GET | `/api/rates/:bankCode` | Latest result for one bank (`DSH`, `AWB`, `BOA`, `COOP`, `CBE`) |
-| POST | `/api/scrape/run` | Trigger a scrape of all five banks immediately |
+| GET | `/api/rates` | Latest snapshot for every bank scraped so far |
+| GET | `/api/rates/:bankCode` | Latest snapshot for one bank (e.g. `/api/rates/DSH`) |
+| POST | `/api/scrape/run` | Trigger a full scrape of all banks immediately |
 
-Example response shape (same for every bank):
+Example response shape:
 
 ```json
 {
   "bankCode": "DSH",
   "bankName": "Dashen Bank",
   "sourceUrl": "https://dashenbanksc.com/daily-exchange-rates/",
-  "scrapedAt": "2026-06-18T05:30:02.123Z",
+  "scrapedAt": "2026-08-21T05:30:02.123Z",
+  "date": "23 Jul 2026",
   "cash": [{ "currency": "USD", "buying": 156.075, "selling": 159.1965 }],
   "transaction": [{ "currency": "USD", "buying": 156.075, "selling": 159.1965 }]
 }
 ```
 
-`POST /api/scrape/run` has no authentication — fine for local development, but add an API key or
-similar before exposing this anywhere public, since it lets anyone trigger five outbound requests on
-demand.
+Some banks additionally return a `weighted` array when their site publishes weighted-average
+rates. The `date` field is the bank's own published date ("23 Jul 2026" style) — not the scrape
+time — and is what determines whether results are considered fresh.
+
+> `POST /api/scrape/run` has no authentication — fine locally, but put an API key in front of it
+> before exposing anything publicly.
 
 ## Storage
 
-Results are kept in memory and mirrored to `data/rates.json` so the latest data survives a restart.
-This only keeps the *latest* snapshot per bank, not history — swap `src/store/rateStore.js` for a real
-database (e.g. PostgreSQL with a table like `bank_id, currency_code, rate_type, buying, selling,
-rate_date`) once you need historical rates, trend charts, or multiple snapshots per day.
+Two layers:
+
+1. **Local latest-snapshot cache** — in-memory map mirrored to `data/rates.json` so the newest
+   data survives restarts (`src/store/rateStore.js`). One snapshot per bank only.
+2. **Supabase (Postgres)** — historical record (`src/store/supabaseSync.js`):
+   - `banks` — upserted registry of bank codes/names/types (`src/data/bankMeta.js`)
+   - `exchange_rates` — one row per currency per bank per day: cash buying/selling,
+     transactional buying/selling, weighted-average buying/selling
+   - `scrape_logs` — one row per bank per run: status, scenario, duration, errors
+
+Writes happen through whichever credential is configured, in order of preference:
+service-role key → direct Postgres (`DATABASE_URL`) → publishable key (read-only unless the
+policies in `supabase/scraper-write-access.sql` are applied). Rates are pushed only when the
+bank's published date is today and the values changed since the previous run — stale pages and
+unchanged data never create duplicate rows.
 
 ## Scheduling
 
-`src/scheduler.js` runs all five scrapers daily via `node-cron`, default `30 5 * * *` (05:30 UTC =
-08:30 EAT). Change `SCRAPE_CRON` in `.env` to adjust.
+`src/scheduler.js` runs the full job via `node-cron`. Default `*/30 * * * *` (every 30 minutes,
+UTC); override with `SCRAPE_CRON` in `.env`.
 
-## A few things worth doing before this touches production
+## Project layout
 
-- **Identify your bot honestly.** `SCRAPER_USER_AGENT` in `.env` currently sends a descriptive,
-  non-spoofed User-Agent. If a bank's site starts blocking it, check that bank's `robots.txt` and
-  terms of use before deciding how to respond, rather than just swapping in a browser-spoofing UA.
-- **Don't hammer all five at once on a schedule that retries aggressively.** The current code already
-  isolates failures per bank (`Promise.allSettled`) but doesn't retry — add bounded retries with
-  backoff if you want resilience to transient network blips, not infinite retry loops.
-- **Validate before trusting.** `src/scrapers/index.js` already flags rows where the selling rate
-  isn't above the buying rate (a sign of a broken parse), but only logs a warning — wire that into
-  your alerting (Telegram, email, etc.) before relying on this unattended.
-- **CAPTCHA / bot-challenge pages are a stop sign, not a puzzle.** If any bank starts serving a
-  verification challenge instead of the rate page, treat that as a signal to fall back to manual entry
-  for that bank rather than trying to script around it.
+```
+src/
+  server.js            Express API
+  scheduler.js         node-cron job
+  config.js            env + paths
+  scrapers/
+    registry.js        auto-discovery of *_scrappe.js files
+    index.js           orchestration: retries, validation, DB sync, email report
+    *_scrappe.js       one file per bank
+  store/
+    rateStore.js       memory + data/rates.json latest snapshots
+    supabaseSync.js    Supabase / Postgres writes
+  utils/               http client, browser helper, date parsing, rate comparison, logger
+scripts/
+  test-db-connection.js
+supabase/
+  scraper-write-access.sql
+```
+
+## Notes for production
+
+- **Identify your bot honestly.** Keep the descriptive `SCRAPER_USER_AGENT`; if a bank blocks
+  it, check that bank's `robots.txt` and terms before changing tactics.
+- **CAPTCHA / bot challenges are a stop sign**, not a puzzle — fall back to manual entry for
+  that bank rather than scripting around them.
+- **Wire validation failures into alerting.** Selling ≤ buying rows are logged as warnings;
+  the email report covers run-level failures, but hook both into your monitoring.
+- **Playwright banks dump debug artifacts** (rendered HTML + screenshot) so selector breakage
+  after a site redesign is easy to diagnose.
